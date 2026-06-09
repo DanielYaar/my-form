@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>טופס סיכום</title>
+  <style>
+    body { font-family: Arial; max-width: 700px; margin: 30px auto; padding: 20px; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, textarea, select { width: 100%; padding: 10px; margin-top: 5px; }
+    button { margin-top: 20px; padding: 12px 20px; cursor: pointer; }
+    #output { margin-top: 25px; background: #f4f4f4; padding: 15px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+
+<h2>טופס בדיקה קצר</h2>
+
+<label>שם</label>
+<input id="name" placeholder="הכנס שם">
+
+<label>תאריך</label>
+<input id="date" type="date">
+
+<label>סוג בדיקה</label>
+<select id="type">
+  <option>נסיעת בדיקה</option>
+  <option>בדיקת מוצר</option>
+  <option>אירוע חריג</option>
+</select>
+
+<label>דירוג כללי</label>
+<select id="rating">
+  <option>1 - גרוע</option>
+  <option>2 - חלש</option>
+  <option>3 - בינוני</option>
+  <option>4 - טוב</option>
+  <option>5 - מצוין</option>
+</select>
+
+<label>מה עבד טוב?</label>
+<textarea id="good" rows="3"></textarea>
+
+<label>מה הבעיות?</label>
+<textarea id="issues" rows="3"></textarea>
+
+<label>הערות נוספות</label>
+<textarea id="notes" rows="3"></textarea>
+
+<button onclick="generateSummary()">צור סיכום</button>
+<button onclick="copySummary()">העתק סיכום</button>
+
+<div id="output"></div>
+
+<script>
+function generateSummary() {
+  const summary =
+`סיכום בדיקה
+
+שם: ${document.getElementById("name").value}
+תאריך: ${document.getElementById("date").value}
+סוג בדיקה: ${document.getElementById("type").value}
+דירוג כללי: ${document.getElementById("rating").value}
+
+מה עבד טוב:
+${document.getElementById("good").value}
+
+בעיות:
+${document.getElementById("issues").value}
+
+הערות נוספות:
+${document.getElementById("notes").value}
+`;
+
+  document.getElementById("output").innerText = summary;
+}
+
+function copySummary() {
+  const text = document.getElementById("output").innerText;
+  navigator.clipboard.writeText(text);
+  alert("הסיכום הועתק");
+}
+</script>
+
+</body>
+</html>
